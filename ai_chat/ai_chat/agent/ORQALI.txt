@@ -1,0 +1,15 @@
+AI Agent — kompyuteringizni ovoz bilan boshqarish
+=================================================
+Kerak: Python 3.9+ (python.org). Boshqa hech narsa o'rnatish shart emas.
+
+Windows:  Start-AI-Agent.bat ni ikki marta bosing (qora oyna ochiladi, yopmang).
+Mac:      Terminalda: chmod +x start-ai-agent.command, keyin shu faylni ochasiz.
+          Birinchi marta: Tizim sozlamalari → Maxfiylik → Maxsus imkoniyatlar (Accessibility)
+          bo'limida Terminal'ga ruxsat bering, aks holda klaviatura/sichqoncha ishlamaydi.
+
+Keyin AI saytida «Ulash» tugmasi → Windows yoki Mac → OK.
+
+Xavfsizlik: agent faqat shu kompyuterdan (127.0.0.1) va faqat config.json dagi saytdan so'rov qabul qiladi.
+Ulanishni uzish: saytda «Uzish» yoki  python pc_agent.py --forget
+Windows'da avtomatik ishga tushirish: python pc_agent.py --install-startup  (o'chirish: --remove-startup)
+Sinab ko'rish (hech narsa bajarmaydi, faqat ko'rsatadi): python pc_agent.py --dry-run

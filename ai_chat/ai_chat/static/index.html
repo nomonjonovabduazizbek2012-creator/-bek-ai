@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1446">
+  <title>AI</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AI">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="face.svg">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+
+  <!-- ====== KIRISH / RO'YXATDAN O'TISH ====== -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-lang"><div class="lang" data-lang-menu></div></div>
+    <div class="auth-card glass">
+      <div class="brand-big">
+        <div class="logo">AI</div>
+        <h1 data-i18n="authTitle"></h1>
+        <p data-i18n="authSub"></p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="login" data-i18n="login"></button>
+        <button class="tab" data-tab="register" data-i18n="register"></button>
+      </div>
+      <form id="authForm" autocomplete="on" novalidate>
+        <label class="field reg-only"><span data-i18n="name"></span>
+          <input id="fName" type="text" autocomplete="name" maxlength="40">
+        </label>
+        <label class="field"><span data-i18n="email"></span>
+          <input id="fEmail" type="email" autocomplete="email" inputmode="email">
+        </label>
+        <label class="field"><span data-i18n="password"></span>
+          <input id="fPass" type="password" autocomplete="current-password">
+        </label>
+        <div id="authError" class="error" role="alert"></div>
+        <button type="submit" class="btn-primary" id="authSubmit"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====== ASOSIY ILOVA ====== -->
+  <div id="app" class="app hidden">
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="sidebar" class="sidebar glass">
+      <div class="side-top">
+        <div class="brand"><div class="logo sm">AI</div><span>AI</span></div>
+        <button id="closeSide" class="icon-btn only-mobile" aria-label="close">✕</button>
+      </div>
+
+      <button id="newProject" class="side-btn primary">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span data-i18n="newProject"></span>
+      </button>
+      <button id="lessonsBtn" class="side-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M9 7h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>
+        <span data-i18n="lessonsBtn"></span>
+      </button>
+      <button id="codeBtn" class="side-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span id="codeBtnLabel">Kod muharriri</span>
+      </button>
+      <button id="adminBtn" class="side-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16v12H4z M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>
+        <span data-i18n="admin"></span>
+      </button>
+
+      <div class="group-head"><span class="recent-label" data-i18n="groups"></span>
+        <button id="newGroup" class="icon-btn sm" type="button" data-i18n-title="newGroup" title="">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button></div>
+      <div id="groupList" class="group-list"></div>
+
+      <div class="recent-label" data-i18n="recent"></div>
+      <nav id="chatList" class="chat-list"></nav>
+
+      <div class="side-bottom">
+        <div class="user-chip">
+          <div class="avatar" id="avatar"></div>
+          <div class="user-info"><b id="userName"></b><small id="userEmail"></small><button id="planBadge" class="plan-badge" type="button"></button></div>
+        </div>
+        <button id="logoutBtn" class="icon-btn" data-i18n-title="logout" title="">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="openSide" class="icon-btn only-mobile" aria-label="menu">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="chatTitle" class="chat-title">AI</div>
+        <button id="gSettings" class="icon-btn hidden" type="button" data-i18n-title="groupSettings" title=""><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button id="pcBtn" class="dl-btn pc-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span data-i18n="pcBtn"></span>
+        </button>
+        <button id="dlBtn" class="dl-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span data-i18n="dlBtn"></span>
+        </button>
+        <div class="lang" data-lang-menu></div>
+      </header>
+
+      <div id="messages" class="messages">
+        <div id="welcome" class="welcome">
+          <div class="logo xl">AI</div>
+          <h2 id="welcomeTitle"></h2>
+          <p id="welcomeSub"></p>
+        </div>
+        <div id="thread" class="thread"></div>
+      </div>
+
+      <div id="gMessages" class="messages hidden"><div id="gThread" class="thread"></div></div>
+      <div id="gComposerWrap" class="composer-wrap hidden">
+        <div id="gEmojiPanel" class="emoji-panel glass hidden">
+          <div class="emoji-sec" data-i18n="emojiFree"></div><div id="emojiFree" class="emoji-grid"></div>
+          <div class="emoji-sec"><span data-i18n="emojiPremium"></span> <span id="emojiLock" class="emoji-lock"></span></div><div id="emojiPrem" class="emoji-grid"></div>
+        </div>
+        <div id="gRecBar" class="rec-bar glass hidden">
+          <span class="rec-dot"></span><b id="gRecTime">0:00</b><span id="gRecText"></span>
+          <button id="gRecCancel" class="icon-btn" type="button" aria-label="cancel">✕</button>
+        </div>
+        <div class="composer glass" id="gComposer">
+          <button id="gAttach" class="plus" type="button" data-i18n-title="addImage" title="">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <button id="gEmoji" class="plus" type="button" data-i18n-title="emojiTitle" title="">😊</button>
+          <button id="gGifBtn" class="plus gif-btn" type="button" title="GIF">GIF<i class="gif-star">⭐</i></button>
+          <input id="gFile" type="file" accept="image/*" hidden>
+          <textarea id="gInput" rows="1" maxlength="2000"></textarea>
+          <button id="gMic" class="plus" type="button" data-i18n-title="micTitle" title="">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <button id="gSend" class="send" type="button" data-i18n-title="send" title="">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+        </div>
+        <div class="hint" id="gHint"></div>
+      </div>
+
+      <div id="composerWrap" class="composer-wrap">
+        <div id="preview" class="preview"></div>
+        <div class="composer glass">
+          <button id="plusBtn" class="plus" type="button" data-i18n-title="addImage" title="">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden>
+          <button id="gifBtn" class="plus gif-btn" type="button" title="GIF">GIF<i class="gif-star">⭐</i></button>
+          <textarea id="input" rows="1" maxlength="4000"></textarea>
+          <button id="sendBtn" class="send" type="button" data-i18n-title="send" title="">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+        </div>
+        <div class="hint" id="hint"></div>
+      </div>
+    </main>
+
+    <div class="voice-dock">
+      <div id="voiceLabel" class="voice-label hidden"></div>
+      <button id="voiceBtn" class="voice-btn" type="button" data-i18n-title="voiceTitle" title="">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <rect class="bar b-a" x="3" y="9" width="2.6" height="6" rx="1.3"/>
+          <rect class="bar b-b" x="7.6" y="5.5" width="2.6" height="13" rx="1.3"/>
+          <rect class="bar b-c" x="12.2" y="3" width="2.6" height="18" rx="1.3"/>
+          <rect class="bar b-d" x="16.8" y="7" width="2.6" height="10" rx="1.3"/>
+          <rect class="bar b-e" x="21.2" y="10" width="2.6" height="4" rx="1.3" transform="translate(-1.4 0)"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== ADMIN OYNASI ====== -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3 data-i18n="adminTitle"></h3>
+        <button id="adminClose" class="icon-btn" aria-label="close">✕</button>
+      </div>
+      <textarea id="adminText" rows="4" maxlength="2000"></textarea>
+      <div id="adminStatus" class="status"></div>
+      <button id="adminSend" class="btn-primary" data-i18n="adminSend"></button>
+      <div id="adminInbox" class="admin-inbox">
+        <h4 data-i18n="myMessages"></h4>
+        <div id="adminList"></div>
+      </div>
+      <a id="adminPanelLink" href="/admin" class="btn-primary link-btn hidden" data-i18n="adminOpenPanel"></a>
+    </div>
+  </div>
+
+  <!-- ====== O'RNATISH ====== -->
+  <div id="lessonsModal" class="modal hidden">
+    <div class="modal-card glass wide">
+      <div class="modal-head"><h3 data-i18n="lessonsBtn"></h3><button id="lessonsClose" class="icon-btn" aria-label="close">✕</button></div>
+      <p class="muted-p" data-i18n="lessonsSub"></p>
+      <input id="lessonSearch" class="lesson-search" type="search" data-i18n-ph="lessonsSearch" autocomplete="off">
+      <div id="lessonList" class="lesson-list"></div>
+    </div>
+  </div>
+
+  <div id="installModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-head"><h3 data-i18n="dlTitle"></h3><button id="installClose" class="icon-btn" aria-label="close">✕</button></div>
+      <p class="muted-p" data-i18n="dlSub"></p>
+      <div id="installCards" class="os-list"></div>
+      <div id="installNote" class="status err hidden"></div>
+    </div>
+  </div>
+
+  <!-- ====== ULASH (Windows / Mac / Telefon) ====== -->
+  <div id="connectModal" class="modal hidden">
+    <div class="modal-card glass wide">
+      <div class="modal-head"><h3 data-i18n="pcTitle"></h3><button id="connectClose" class="icon-btn" aria-label="close">✕</button></div>
+      <p class="muted-p" data-i18n="pcSub"></p>
+      <div class="os-list pc-list">
+      <div class="os-card pc-card" id="pc-windows" data-k="windows">
+        <div class="os-head"><span class="os-ic">💻</span><b data-i18n="pc_windows"></b><span class="tag-now pc-state"></span></div>
+        <details class="pc-how"><summary data-i18n="pcHow"></summary><ol data-steps="windows"></ol></details>
+        <div class="pc-btns">
+          <a class="btn-ghost sm pc-dl" href="/download/ai-agent.zip" download data-i18n="pcDownload"></a>
+          <button type="button" class="btn-primary" data-pc="connect" data-i18n="pcConnect"></button>
+          <button type="button" class="btn-primary hidden" data-pc="start" data-i18n="pcStart"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="stop" data-i18n="pcStop"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="scan" data-i18n="scanRescan"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="disconnect" data-i18n="pcDisconnect"></button>
+        </div>
+        
+        <div class="pc-msg"></div>
+        <div class="pc-examples hidden" data-i18n="pcExamples"></div>
+      </div>
+      <div class="os-card pc-card" id="pc-mac" data-k="mac">
+        <div class="os-head"><span class="os-ic">🍎</span><b data-i18n="pc_mac"></b><span class="tag-now pc-state"></span></div>
+        <details class="pc-how"><summary data-i18n="pcHow"></summary><ol data-steps="mac"></ol></details>
+        <div class="pc-btns">
+          <a class="btn-ghost sm pc-dl" href="/download/ai-agent.zip" download data-i18n="pcDownload"></a>
+          <button type="button" class="btn-primary" data-pc="connect" data-i18n="pcConnect"></button>
+          <button type="button" class="btn-primary hidden" data-pc="start" data-i18n="pcStart"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="stop" data-i18n="pcStop"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="scan" data-i18n="scanRescan"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="disconnect" data-i18n="pcDisconnect"></button>
+        </div>
+        
+        <div class="pc-msg"></div>
+        <div class="pc-examples hidden" data-i18n="pcExamples"></div>
+      </div>
+      <div class="os-card pc-card" id="pc-phone" data-k="phone">
+        <div class="os-head"><span class="os-ic">📱</span><b data-i18n="pc_phone"></b><span class="tag-now pc-state"></span></div>
+        <details class="pc-how"><summary data-i18n="pcHow"></summary><ol data-steps="phone"></ol></details>
+        <div class="pc-btns">
+          
+          <button type="button" class="btn-primary" data-pc="connect" data-i18n="pcConnect"></button>
+          <button type="button" class="btn-primary hidden" data-pc="start" data-i18n="pcStart"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="stop" data-i18n="pcStop"></button>
+          <button type="button" class="btn-ghost sm hidden" data-pc="disconnect" data-i18n="pcDisconnect"></button>
+        </div>
+        <a id="pcPhoneOpen" class="btn-primary pc-open hidden" target="_blank" rel="noopener"></a>
+        <div class="pc-msg"></div>
+        <div class="pc-examples hidden" data-i18n="pcExamples"></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pcAsk" class="modal hidden">
+    <div class="modal-card glass ask-card">
+      <h3 data-i18n="pcAskTitle"></h3>
+      <p class="muted-p" data-i18n="pcAskText"></p>
+      <div class="pc-btns center"><button id="pcAskOk" class="btn-primary" type="button" data-i18n="pcOk"></button><button id="pcAskNo" class="btn-ghost sm" type="button" data-i18n="pcNo"></button></div>
+    </div>
+  </div>
+
+  <!-- ====== EKRAN RASMI: ilovalarni aniqlash ====== -->
+  <div id="pcScan" class="modal hidden">
+    <div class="modal-card glass ask-card">
+      <h3 id="pcScanTitle"></h3>
+      <p class="muted-p" id="pcScanText"></p>
+      <div id="pcScanList" class="pc-apps hidden"></div>
+      <div id="pcScanAdd" class="pc-add hidden"><input id="pcScanInp" type="text" maxlength="40" autocomplete="off" spellcheck="false"><button id="pcScanAddBtn" class="btn-ghost sm" type="button"></button></div>
+      <div id="pcScanMsg" class="pc-msg"></div>
+      <div id="pcScanBtns" class="pc-btns center"></div>
+      <input id="pcScanFile" type="file" accept="image/*" class="hidden">
+    </div>
+  </div>
+
+  <div id="pcBar" class="pc-bar glass hidden"><span id="pcBarWave" class="pc-wave"><i></i><i></i><i></i><i></i><i></i></span><span id="pcBarText"></span><button id="pcBarStop" class="btn-mini" type="button" data-i18n="pcStop"></button></div>
+
+  <!-- ====== YANGI GURUH ====== -->
+  <div id="groupModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-head"><h3 data-i18n="newGroup"></h3><button id="groupClose" class="icon-btn" aria-label="close">✕</button></div>
+      <label class="field"><span data-i18n="groupName"></span><input id="gName" type="text" maxlength="40" autocomplete="off"></label>
+      <label class="field"><span data-i18n="addMembers"></span><input id="gSearch" type="text" autocomplete="off" data-i18n-ph="searchPh"></label>
+      <div id="gResults" class="res-list"></div>
+      <div id="gPicked" class="picked"></div>
+      <div id="gError" class="error" role="alert"></div>
+      <button id="gCreate" class="btn-primary" type="button" data-i18n="create"></button>
+    </div>
+  </div>
+
+  <!-- ====== GURUH MA'LUMOTI ====== -->
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-head"><div><h3 id="infoTitle"></h3><small id="infoCount" class="muted-p"></small></div><button id="infoClose" class="icon-btn" aria-label="close">✕</button></div>
+      <div id="infoPhotoRow" class="photo-row">
+        <span id="infoAva" class="g-ava big"></span>
+        <div class="photo-btns">
+          <button id="infoPhotoBtn" class="btn-ghost sm" type="button" data-i18n="photoChange"></button>
+          <button id="infoPhotoDel" class="btn-ghost sm" type="button" data-i18n="photoRemove"></button>
+        </div>
+        <input id="infoPhotoFile" type="file" accept="image/*" hidden>
+      </div>
+      <div id="infoRename" class="rename-row"><input id="infoName" type="text" maxlength="40"><button id="infoSave" class="btn-mini" type="button" data-i18n="save"></button></div>
+      <div id="infoMembers" class="mem-list"></div>
+      <label class="field"><span data-i18n="addMember"></span><input id="iSearch" type="text" autocomplete="off" data-i18n-ph="searchPh"></label>
+      <div id="iResults" class="res-list"></div>
+      <button id="infoLeave" class="btn-ghost" type="button" data-i18n="leave"></button>
+      <button id="infoDelete" class="btn-ghost danger" type="button" data-i18n="deleteGroup"></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+  <script src="imgpdf.js"></script>
+  <script src="gif.js"></script>
+  <script src="editor.js"></script>
+  <script src="office.js"></script>
+  <script src="apps.js"></script>
+  <script src="theme.js"></script>
+  <script src="avatar.js"></script>
+  <script src="globe.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1446">
+  <title>AI — Admin panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+
+  <div id="denied" class="denied hidden glass">
+    <h2>Ruxsat yo'q</h2>
+    <p>Bu sahifa faqat adminlar uchun.</p>
+    <a class="btn-primary link-btn" href="/">Bosh sahifaga qaytish</a>
+  </div>
+
+  <div id="panel" class="panel hidden">
+    <header class="panel-top glass">
+      <div class="brand"><div class="logo sm">AI</div><span>Admin panel</span></div>
+      <div class="top-right">
+        <span id="meName" class="me-name"></span>
+        <a class="pill-btn" href="/">← Chatga qaytish</a>
+      </div>
+    </header>
+
+    <div class="panel-body">
+      <nav class="tabs-nav glass" id="nav">
+        <button class="nav-btn active" data-tab="dash">📊 <span>Boshqaruv</span></button>
+        <button class="nav-btn" data-tab="users">👥 <span>Foydalanuvchilar</span></button>
+        <button class="nav-btn" data-tab="chats">💬 <span>Suhbatlar</span></button>
+        <button class="nav-btn" data-tab="msgs">✉️ <span>Xabarlar</span><b id="badgeMsgs" class="badge hidden"></b></button>
+        <button class="nav-btn" data-tab="kb">📚 <span>Bilim bazasi</span></button>
+        <button class="nav-btn" data-tab="pc">🖥 <span>AI ekran boshqaruv</span></button>
+        <button class="nav-btn" data-tab="groups">👪 <span>Guruhlar</span></button>
+        <button class="nav-btn" data-tab="gifs">🎞 <span>GIF kutubxona</span></button>
+        <button class="nav-btn" data-tab="images">🎨 <span>Rasm</span></button>
+        <button class="nav-btn" data-tab="voice">🎙️ <span>Ovoz</span></button>
+        <button class="nav-btn" data-tab="ai">🤖 <span>AI sozlamalari</span></button>
+      </nav>
+
+      <main class="panel-main">
+        <!-- Boshqaruv -->
+        <section id="tab-dash" class="tab-pane">
+          <h2>Boshqaruv</h2>
+          <div id="aiStatus" class="ai-status glass"></div>
+          <div id="stats" class="stats"></div>
+        </section>
+
+        <!-- Foydalanuvchilar -->
+        <section id="tab-users" class="tab-pane hidden">
+          <div class="pane-head"><h2>Foydalanuvchilar</h2><input id="userSearch" class="search" type="search" placeholder="Ism yoki pochta bo'yicha qidirish"></div>
+          <div class="table-wrap glass"><table id="userTable"></table></div>
+        </section>
+
+        <!-- Suhbatlar -->
+        <section id="tab-chats" class="tab-pane hidden">
+          <h2>Suhbatlar</h2>
+          <div class="chat-split">
+            <div id="chatsList" class="chats-list glass"></div>
+            <div id="chatView" class="chat-view glass"><div class="empty">Suhbatni tanlang</div></div>
+          </div>
+        </section>
+
+        <!-- Xabarlar -->
+        <section id="tab-msgs" class="tab-pane hidden">
+          <h2>Foydalanuvchilar xabarlari</h2>
+          <div id="msgList"></div>
+        </section>
+
+        <!-- Bilim bazasi -->
+        <section id="tab-kb" class="tab-pane hidden">
+          <h2>Bilim bazasi</h2>
+          <p class="note">Bu yerda o'zingiz savol–javob qo'shasiz. Foydalanuvchi xabarida <b>kalit so'zlardan biri</b> bo'lsa, AI sizning javobingizni beradi (u tayyor javoblardan va tashqi AI'dan ustun turadi). Kalit so'zlarni vergul bilan yozing.</p>
+          <form id="kbForm" class="card glass">
+            <input type="hidden" id="kbId">
+            <label class="f"><span>Kalit so'zlar (vergul bilan)</span><input id="kbKeywords" type="text" placeholder="masalan: narx, qancha turadi, price"></label>
+            <label class="f"><span>Javob — O'zbekcha</span><textarea id="kbUz" rows="3"></textarea></label>
+            <label class="f"><span>Javob — English</span><textarea id="kbEn" rows="3"></textarea></label>
+            <label class="f"><span>Javob — Русский</span><textarea id="kbRu" rows="3"></textarea></label>
+            <div class="btn-box">
+              <div class="btn-box-title">🔘 Tugma qo'shish <small>(foydalanuvchi chatida tayyor tugma bo'lib chiqadi; bosilsa shu javob beriladi)</small></div>
+              <div class="btn-grid">
+                <label class="f"><span>Tugma — O'zbekcha</span><input id="kbBtnUz" type="text" maxlength="60" placeholder="masalan: Narxlar"></label>
+                <label class="f"><span>Tugma — English</span><input id="kbBtnEn" type="text" maxlength="60" placeholder="e.g. Prices"></label>
+                <label class="f"><span>Tugma — Русский</span><input id="kbBtnRu" type="text" maxlength="60" placeholder="напр. Цены"></label>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-primary" type="submit" id="kbSave">Saqlash</button>
+              <button class="btn-ghost" type="button" id="kbCancel">Bekor qilish</button>
+            </div>
+            <div id="kbStatus" class="status"></div>
+          </form>
+          <div id="kbList"></div>
+        </section>
+
+        <!-- Guruhlar -->
+        <section id="tab-pc" class="tab-pane hidden">
+          <h2>AI ekran boshqaruv</h2>
+          <p class="note">Foydalanuvchi «Ulash» orqali kompyuterni ulab, ovoz bilan gapirganda bajariladigan <b>o'zingizning buyruqlaringiz</b>. Iborani (har tilda: o'zbekcha, inglizcha, ruscha) vergul bilan yozing, nima qilishini tanlang. Tayyor buyruqlar («Instagramni och», «yoz: …») doim ishlaydi; sizniki ularning ustidan ishlaydi.</p>
+          <form id="pcForm" class="card glass">
+            <label class="lbl">Iboralar (vergul bilan, 3 tilda): masalan <i>maktab sayti, school site, сайт школы</i></label>
+            <input id="pcPhrases" maxlength="400" placeholder="maktab sayti, school site, сайт школы">
+            <label class="lbl">Nima qilsin</label>
+            <select id="pcAction">
+              <option value="open_url">Havolani ochish (link)</option>
+              <option value="open_app">Dasturni ochish</option>
+              <option value="type">Matn yozish</option>
+              <option value="key">Tugma bosish (masalan ctrl+t)</option>
+              <option value="say">Faqat javob berish (ovoz bilan)</option>
+            </select>
+            <label class="lbl" id="pcValLbl">Havola</label>
+            <input id="pcValue" maxlength="500" placeholder="https://...">
+            <select id="pcApp" class="hidden"></select>
+            <label class="lbl">Ovozli javob (bajargach AI aytadi)</label>
+            <input id="pcRepUz" maxlength="300" placeholder="🇺🇿 O'zbekcha: Maktab sayti ochilyapti">
+            <input id="pcRepEn" maxlength="300" placeholder="🇬🇧 English: Opening the school site">
+            <input id="pcRepRu" maxlength="300" placeholder="🇷🇺 Русский: Открываю сайт школы">
+            <div class="row"><button class="btn-primary" type="submit">Qo'shish</button><small id="pcStatus" style="color:var(--muted)"></small></div>
+          </form>
+          <div id="pcList"></div>
+        </section>
+
+        <section id="tab-groups" class="tab-pane hidden">
+          <h2>Guruhlar</h2>
+          <p class="note">Foydalanuvchilar yaratgan guruhlar. Xavfsizlik uchun faqat ro'yxat ko'rinadi (yozishmalar emas); kerak bo'lsa guruhni o'chirishingiz mumkin.</p>
+          <div class="table-wrap glass"><table id="groupTable"></table></div>
+          <h2 style="margin-top:22px">Smaylik (emoji) ro'yxati</h2>
+          <p class="note">Guruhdagi smaylik oynasi shu ro'yxatdan olinadi. Yangi smaylikni shu yerga yozing yoki qo'ying (kompyuterda Win + . bosing). <b>Premium</b> ro'yxatidagilarni faqat Premium foydalanuvchilar yubora oladi.</p>
+          <div class="card glass">
+            <label class="lbl">Oddiy smayliklar (hammaga)</label>
+            <textarea id="emFree" rows="4" class="emoji-ta"></textarea>
+            <label class="lbl">⭐ Premium smayliklar</label>
+            <textarea id="emPrem" rows="4" class="emoji-ta"></textarea>
+            <div class="row"><button id="emSave" class="btn-primary">Saqlash</button><button id="emReset" class="btn-ghost">Standartga qaytarish</button><small id="emInfo" style="color:var(--muted)"></small></div>
+          </div>
+        </section>
+
+        <!-- Rasm yaratish -->
+        <section id="tab-gifs" class="tab-pane hidden">
+          <h2>GIF kutubxonasi (Premium)</h2>
+          <p class="note">«➕ Qo'shish» ni bosing va telefon/kompyuteringizdan xohlagan GIF, rasm yoki qisqa video (mp4/webm, 8 MB gacha) tanlang — u shu yerda va barcha Premium foydalanuvchilarda doim saqlanib turadi (o'chirmaguncha). Premium foydalanuvchilar yozish maydonidagi <b>GIF</b> tugmasi orqali shularni tanlab yuboradi. Video chatda ovozsiz, takrorlanuvchi GIF bo'lib ko'rinadi. Rasm va GIF ham shu yerdan tanlanadi.</p>
+          <div class="card glass">
+            <label class="f"><span>Nomi (qidirish uchun, ixtiyoriy)</span><input id="gifTitle" type="text" maxlength="60" placeholder="masalan: kulgi, salom, rahmat"></label>
+            <div class="row"><input id="gifFiles" type="file" accept="image/*,video/mp4,video/webm" multiple hidden><button id="gifPick" class="btn" type="button">➕ Qo'shish (fayl tanlash)</button><span id="gifInfo" class="note"></span></div>
+          </div>
+          <div id="gifLib" class="gif-lib"></div>
+        </section>
+
+        <section id="tab-images" class="tab-pane hidden">
+          <h2>Rasm yaratish (Premium)</h2>
+          <p class="note">Premium foydalanuvchi chatda «Mushuk rasmini yarat» yoki guruhda «@AI rasm yarat: tog'» deb yozsa, AI rasm yaratadi. Free foydalanuvchilarga bu yopiq. Premium sutkasiga 20 tagacha rasm yaratadi.</p>
+          <form id="imgForm" class="card glass">
+            <label class="f"><span>Xizmat</span>
+              <select id="iProvider">
+                <option value="">O'chiq</option>
+                <option value="pollinations">Pollinations (bepul, kalitsiz)</option>
+                <option value="openai">OpenAI (gpt-image-1 / dall-e-3, kalit kerak)</option>
+              </select>
+            </label>
+            <div class="note small">Pollinations — uchinchi tomon xizmati: foydalanuvchi yozgan tavsif shu saytga yuboriladi, ishlashi va tezligi kafolatlanmaydi. OpenAI uchun alohida kalit kiriting yoki «AI sozlamalari»dagi OpenAI kaliti ishlatiladi.</div>
+            <label class="f"><span>OpenAI kaliti (ixtiyoriy)</span><input id="iKey" type="password" autocomplete="new-password"></label>
+            <div id="iKeyInfo" class="note small"></div>
+            <div class="btn-grid">
+              <label class="f"><span>Model (OpenAI)</span><input id="iModel" type="text" placeholder="gpt-image-1"></label>
+              <label class="f"><span>Manzil (ixtiyoriy)</span><input id="iBase" type="text" placeholder="bo'sh qoldiring"></label>
+            </div>
+            <div class="row">
+              <button class="btn-primary" type="submit">Saqlash</button>
+              <button class="btn-ghost" type="button" id="iTest">🎨 Sinab ko'rish</button>
+              <button class="btn-ghost danger" type="button" id="iClear">Kalitni o'chirish</button>
+            </div>
+            <div id="iStatus" class="status"></div>
+            <img id="iPreview" class="hidden" alt="" style="max-width:260px;border-radius:14px;margin-top:10px">
+          </form>
+        </section>
+
+        <!-- Ovoz -->
+        <section id="tab-voice" class="tab-pane hidden">
+          <h2>Ovoz sozlamalari</h2>
+          <p class="note">Standart holatda ovoz brauzerning o'zidan olinadi (bepul, ammo o'zbekcha ovoz ko'p qurilmada yo'q). <b>Server ovozi</b> (Azure Speech) ulansa, hamma qurilmada ravon o'zbek <b>o'g'il bola/erkak</b> ovozi (<code>uz-UZ-SardorNeural</code>) eshitiladi. Kalit faqat serverda saqlanadi.</p>
+          <form id="voiceForm" class="card glass">
+            <label class="f"><span>Server ovozi</span>
+              <select id="vProvider"><option value="">O'chiq (brauzer ovozi)</option><option value="azure">Azure Speech</option></select>
+            </label>
+            <label class="f"><span>Azure kaliti</span><input id="vKey" type="password" autocomplete="new-password"></label>
+            <div id="vKeyInfo" class="note small"></div>
+            <div class="btn-grid">
+              <label class="f"><span>Hudud (region)</span><input id="vRegion" type="text" placeholder="westeurope"></label>
+              <label class="f"><span>Manzil (ixtiyoriy)</span><input id="vBase" type="text" placeholder="bo'sh qoldiring"></label>
+            </div>
+            <div class="btn-grid">
+              <label class="f"><span>Ovoz — O'zbekcha</span><input id="vUz" type="text" placeholder="uz-UZ-SardorNeural"></label>
+              <label class="f"><span>Ovoz — English</span><input id="vEn" type="text" placeholder="en-US-GuyNeural"></label>
+              <label class="f"><span>Ovoz — Русский</span><input id="vRu" type="text" placeholder="ru-RU-DmitryNeural"></label>
+            </div>
+            <div class="btn-grid">
+              <label class="f"><span>Ohang balandligi (bola ovozi uchun +10…+25%)</span><input id="vPitch" type="text" placeholder="+18%"></label>
+              <label class="f"><span>Tezlik</span><input id="vRate" type="text" placeholder="+0%"></label>
+            </div>
+            <label class="check"><input id="vSheva" type="checkbox"> <span>Sheva lug'atini yoqish (o'zbekcha ovoz uchun)</span></label>
+            <label class="f"><span>Sheva lug'ati: har qatorda «so'z = ovozda aytilishi»</span><textarea id="vShevaText" rows="6" placeholder="qanday = qanaqa&#10;nima uchun = nimaga"></textarea></label>
+            <div class="note small">Eslatma: sun'iy ovoz alohida viloyat shevalarini (Farg'ona, Xorazm, Qashqadaryo...) o'zi bilmaydi. Shu lug'at orqali so'zlarni xohlagan shevangizda yozib qo'yasiz, ovoz shuni o'qiydi.</div>
+            <div class="row">
+              <button class="btn-primary" type="submit">Saqlash</button>
+              <button class="btn-ghost" type="button" id="vTest">▶ Sinab ko'rish</button>
+              <button class="btn-ghost danger" type="button" id="vClear">Kalitni o'chirish</button>
+            </div>
+            <div id="vStatus" class="status"></div>
+          </form>
+        </section>
+
+        <!-- AI sozlamalari -->
+        <section id="tab-ai" class="tab-pane hidden">
+          <h2>AI sozlamalari</h2>
+          <p class="note">Tashqi AI model ulansa, AI <b>istalgan savolga</b> ChatGPT kabi javob beradi. Ulanmasa, tayyor mavzular va bilim bazasi ishlaydi. API kalit faqat serverda saqlanadi va foydalanuvchilarga ko'rsatilmaydi.</p>
+          <form id="aiForm" class="card glass">
+            <label class="f"><span>Provayder</span>
+              <select id="aiProvider">
+                <option value="">Ulanmagan (faqat tayyor javoblar)</option>
+                <option value="openai">OpenAI va unga mos xizmatlar</option>
+                <option value="anthropic">Anthropic (Claude)</option>
+              </select>
+            </label>
+            <label class="f"><span>API kalit</span><input id="aiKey" type="password" autocomplete="new-password" placeholder=""></label>
+            <div id="keyInfo" class="note small"></div>
+            <label class="f"><span>Model nomi</span><input id="aiModel" type="text" placeholder=""></label>
+            <label class="f"><span>Manzil (ixtiyoriy)</span><input id="aiBase" type="text" placeholder="Bo'sh qoldirsangiz, rasmiy manzil ishlatiladi"></label>
+            <div class="note small">OpenAI'ga mos boshqa xizmatlar (masalan OpenRouter, Groq, DeepSeek) uchun ularning manzilini yozing, masalan <code>https://api.groq.com/openai/v1</code>.</div>
+            <label class="f"><span>Qo'shimcha ko'rsatma (ixtiyoriy)</span><textarea id="aiExtra" rows="4" placeholder="Masalan: Sen ZIYO platformasining o'qituvchi yordamchisisan. Faqat maktab fanlari haqida javob ber."></textarea></label>
+            <label class="check"><input id="aiEnabled" type="checkbox"> <span>Tashqi AI yoqilgan</span></label>
+            <div class="row">
+              <button class="btn-primary" type="submit">Saqlash</button>
+              <button class="btn-ghost" type="button" id="aiTest">Ulanishni tekshirish</button>
+              <button class="btn-ghost danger" type="button" id="aiClear">Kalitni o'chirish</button>
+            </div>
+            <div id="aiStatusMsg" class="status"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Ovozga qo'shish so'rovi -->
+  <div id="voiceAsk" class="modal hidden">
+    <div class="modal-card glass ask-card">
+      <h3 id="askTitle">AI ovozga qo'shilsinmi?</h3>
+      <p id="askText" class="note">Qo'shilsa, bu ma'lumot AI ovozida (o'g'il bola ovozi) aytiladi.</p>
+      <div class="row ask-row">
+        <button id="askOk" class="btn-primary" type="button">OK</button>
+        <button id="askNo" class="btn-ghost" type="button">Yo'q</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
